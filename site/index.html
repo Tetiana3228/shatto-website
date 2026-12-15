@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>SHATTO Creative Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wir verbinden Strategie, Design, Technologie und intelligente Automatisierung, um digitale Erlebnisse zu schaffen, die Marken voranbringen.">
+<meta property="og:title" content="SHATTO Creative Studio">
+<meta property="og:description" content="Digitalstudio für Design, Web & KI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__SITE_URL__/">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Montserrat (SIL OFL), hosted with the site: no request goes to Google */
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+/* Brand tokens: change a value here and the whole site follows */
+:root{
+  color-scheme:dark;
+  --ground:#0a0b0e; --graphite:#292B2F; --blue:#1455F5; --terracotta:#CC5C1E; --white:#fff; --muted:#b4b7bf;
+  --font-display:"Montserrat",system-ui,sans-serif; --font-text:"Montserrat",system-ui,sans-serif;
+  --gutter:clamp(20px,5.2vw,96px);
+  --u:min(calc(100svh / 1024),calc(100vw / 1330)); /* 1 unit = 1px of the 1536x1024 concept */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--white);font:400 16px/1.55 var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--terracotta);font-weight:700;font-size:19px;line-height:1;white-space:nowrap;transition:background .25s,color .25s}
+.btn svg{width:15px;height:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{background:var(--white);color:var(--ground)} .btn:hover svg{transform:translate(3px,-3px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;height:88px;padding:0 var(--gutter);transition:height .35s,background .35s}
+.nav.solid{height:72px;background:rgba(10,11,14,.94)}
+.logo{font:800 30px/.95 var(--font-display);letter-spacing:-.01em;margin-right:auto}
+.logo span{display:block;font:600 12.6px/1 var(--font-text);letter-spacing:.135em;color:#e2733a;margin-top:6px;text-transform:uppercase}
+.nav.over{background:none}.nav.over .logo span{color:#fff}
+.links{display:flex;gap:clamp(20px,2.6vw,48px);margin-right:auto}
+.links a{position:relative;font-weight:600;font-size:16px;padding:12px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--terracotta);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.links a:hover::after,.links a[aria-current]::after{transform:none}
+.langs{display:flex;gap:2px}
+.langs button{width:42px;height:44px;font-weight:500;font-size:15px;color:var(--muted);position:relative;transition:color .2s}
+.langs button::before{content:"";position:absolute;inset:5px 0;border:1px solid transparent;border-radius:99px}
+.langs button:hover,.langs [aria-pressed=true]{color:var(--white)} .langs [aria-pressed=true]::before{border-color:rgba(255,255,255,.5)}
+.nav .btn{min-height:46px;padding:0 22px;font-size:19px}
+.burger{display:none;width:48px;height:48px;margin-right:-10px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:2.5px;background:#fff;top:19px;transition:transform .35s,top .35s} .burger i+i{top:28px}
+[aria-expanded=true].burger i{top:23px;transform:rotate(45deg)} [aria-expanded=true].burger i+i{transform:rotate(-45deg)}
+@media(max-width:1279px){.links,.nav .btn{display:none}.burger{display:block}}
+@media(max-width:899px){.nav{height:72px}.nav>.langs{display:none}.logo{font-size:25px}.logo span{font-size:10.5px}}
+.menu{position:fixed;inset:0;z-index:19;background:var(--blue);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:108px var(--gutter) 32px;overflow:auto;clip-path:polygon(0 0,100% 0,100% 0,0 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.menu.open{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.menu nav a{display:block;font:800 clamp(34px,10.5vw,64px)/1.22 var(--font-display);letter-spacing:-.02em}
+.menu .langs{margin:0 0 20px -8px}.menu .langs button{width:56px;color:#fff;font-size:17px}.menu .btn{background:var(--ground);width:100%}
+</style>
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="SHATTO Creative Studio">SHATTO<span>Creative Studio</span></a>
+  <nav class="links" aria-label="Navigation"></nav>
+  <div class="langs" role="group" aria-label="Sprache / Language"></div>
+  <a class="btn" href="#contact"><span data-t="ask">Projekt anfragen</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Navigation mobil"></nav>
+  <div><div class="langs" role="group" aria-label="Sprache / Language"></div><a class="btn" href="#contact" data-t="ask">Projekt anfragen</a></div>
+</div>
+
+<main>
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 34% 62%,#0d1a3a 0,transparent 70%),radial-gradient(40% 60% at 100% 70%,#26130a 0,transparent 75%),var(--ground)}
+.stage{position:absolute;z-index:1;left:50%;bottom:0;width:calc(1536*var(--u));height:calc(1024*var(--u));margin-left:calc(-768*var(--u))}
+.stage{will-change:transform}.stage>*{position:absolute}
+.plane{inset:0;clip-path:polygon(49.74% 9.96%,89.52% 9.96%,79.6% 68%,36.6% 68%);background:linear-gradient(104deg,#0627c9 42%,#0b3ee6 60%,var(--blue) 72%,#0a2796 94%);background-size:160% 100%;animation:sheen 14s ease-in-out infinite alternate,open 1.1s cubic-bezier(.7,0,.15,1) both}
+@keyframes sheen{from{background-position:0 0}to{background-position:38% 0}}
+@keyframes open{from{clip-path:polygon(49.74% 9.96%,49.74% 9.96%,36.6% 68%,36.6% 68%)}}
+/* The founder is born from the blue plane: hidden inside its outline, she rises as a blue silhouette, the light comes on, then she steps past its edges */
+.hold,.hold *{animation-play-state:paused!important}
+.emerge{inset:0;animation:breakout 2s 1.8s cubic-bezier(.45,0,.2,1) both}
+@keyframes breakout{from{clip-path:polygon(49.74% 9.96%,89.52% 9.96%,79.6% 68%,36.6% 68%)}to{clip-path:polygon(-30% -12%,130% -12%,130% 112%,-30% 112%)}}
+.figure{position:absolute;left:calc(430*var(--u));top:calc(55*var(--u));width:calc(900*var(--u));height:calc(920*var(--u));transform-origin:52% 70%;will-change:transform;backface-visibility:hidden;animation:rise-up 3.6s .45s cubic-bezier(.3,.05,.12,1) both}
+/* one continuous move: no intermediate keyframes, so the speed never jumps */
+@keyframes rise-up{from{transform:translate3d(0,52%,0) scale(.88)}to{transform:translate3d(0,0,0) scale(1)}}
+.founder,.matter{position:absolute;inset:0;width:100%;height:100%;display:block}
+.founder{will-change:opacity;animation:light-on 2s 1.5s cubic-bezier(.45,0,.4,1) both}
+@keyframes light-on{from{opacity:0}to{opacity:1}}
+.matter{opacity:0;animation:matter .4s 3.5s both}
+@keyframes matter{from{opacity:1}to{opacity:0}}
+.copy{position:absolute;z-index:4;left:var(--gutter);top:max(calc(100svh - 1024*var(--u) + 178*var(--u)),104px);max-width:calc(690*var(--u))}
+.kicker{margin:0 0 calc(22*var(--u));font-size:clamp(12.5px,calc(17.5*var(--u)),20px);letter-spacing:.17em;text-transform:uppercase;line-height:1.5}
+h1{margin:0;font:800 calc(clamp(54px,calc(102*var(--u)),150px)*var(--fit,1))/var(--lead,.93) var(--font-display);letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
+h1 span{display:block;overflow:hidden;padding:.2em .06em .2em 0;margin-bottom:-.39em}
+h1 span:first-child{margin-top:-.2em}h1 span:last-child{margin-bottom:-.2em}
+h1 b{display:block;font-weight:inherit;animation:rise 1s cubic-bezier(.16,.9,.2,1) both}
+h1 span:nth-child(2) b{color:#2a66ff;animation-delay:.1s}h1 span:nth-child(3) b{animation-delay:.2s}
+@keyframes rise{from{transform:translateY(130%) skewY(5deg)}}
+:lang(de){--fit:1}:lang(ru){--fit:.93;--lead:1.02}:lang(uk){--fit:.86;--lead:1.02}
+.lead{display:grid;grid-template-columns:auto 1fr;gap:26px;margin:calc(30*var(--u)) 0 calc(36*var(--u));font-size:clamp(16px,calc(19.5*var(--u)),24px);line-height:1.4;max-width:24em;text-wrap:balance}
+.lead::before{content:"";width:calc(51*var(--u));min-width:32px;height:4px;background:var(--terracotta);margin-top:.55em}
+.cta{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:12px;font-weight:600;min-height:48px}
+.play i{width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
+.play svg{width:15px;margin-left:3px}.play:hover i{background:#fff;color:var(--ground)}
+.late{animation:fade .9s .75s both}.tiles.late{animation-delay:3.1s}@keyframes fade{from{opacity:0}}
+.tiles{z-index:4;right:calc(768*var(--u) - 50vw + var(--gutter));top:calc(650*var(--u));display:flex;gap:calc(12*var(--u))}
+.tiles a{display:block;width:calc(152*var(--u));aspect-ratio:.952;border-radius:calc(14*var(--u));overflow:hidden;box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.45);animation:float 7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.9s)}
+.tiles img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.tiles a:hover img{scale:1.1}@keyframes float{from{translate:0 -5px}to{translate:0 6px}}
+#waves{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:calc(330*var(--u));pointer-events:none}
+.pillars{position:absolute;z-index:4;left:var(--gutter);bottom:calc(58*var(--u));display:flex;margin:0;padding:0;list-style:none}
+.pillars li{padding-right:clamp(18px,calc(46*var(--u)),60px)}.pillars li+li{border-left:1.5px solid rgba(255,255,255,.6);padding-left:clamp(18px,calc(46*var(--u)),60px)}
+.pillars b{display:block;font:700 clamp(17px,calc(27*var(--u)),34px)/1.2 var(--font-display);letter-spacing:-.01em}
+.pillars span{font-size:clamp(13px,calc(15.5*var(--u)),18px);color:var(--muted)}
+@media(min-width:900px) and (max-height:719px){.pillars{display:none}}
+/* Phone and small tablet: own composition, portrait first, headline across the shoulders */
+@media(max-width:899px){
+  :root{--u:calc(100vw / 690)}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(64px + 560*var(--u))}
+  .stage{top:calc(64px - 46*var(--u));bottom:auto;margin-left:calc(-918*var(--u))}
+  .hero::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(64px + 470*var(--u));bottom:0;background:linear-gradient(transparent,rgba(10,11,14,.82) calc(190*var(--u)),var(--ground) calc(400*var(--u)))}
+  .copy{position:relative;left:0;top:0;max-width:none;padding:0 var(--gutter)}
+  .kicker{font-size:12.5px;letter-spacing:.1em;margin-bottom:10px}
+  h1{font-size:calc(min(14.3vw,118px)*var(--fit,1))}
+  .lead{font-size:clamp(17px,2.6vw,22px);margin:22px 0 26px;gap:16px}
+  .cta .btn{flex:1 1 220px;max-width:360px}
+  .stage .tiles{display:none}
+  .tiles.m{position:relative;right:0;top:0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,14px);padding:34px var(--gutter) 8px}
+  .tiles.m a{width:auto;border-radius:12px;animation:none}
+  .pillars{position:relative;left:0;bottom:0;padding:26px var(--gutter) calc(40px + 6vw);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .pillars li{padding-right:8px}.pillars li:last-child{padding-right:0}.pillars li+li{padding-left:clamp(8px,2.6vw,20px)}.pillars b{font-size:clamp(11.5px,3.5vw,26px)}.pillars span{display:block;line-height:1.4;margin-top:4px}
+  #waves{height:210px;opacity:.75}
+}
+@media(min-width:900px){.tiles.m{display:none}}
+@media(min-width:900px) and (max-width:1279px){.tiles{top:calc(690*var(--u))}.tiles a{width:calc(122*var(--u))}}
+</style>
+<section class="hero" id="home">
+  <div class="stage" id="stage">
+    <div class="plane"></div>
+    <div class="emerge"><div class="figure"><img class="matter" src="img/founder-blue.webp" alt="" width="893" height="913" fetchpriority="high"><img class="founder" src="img/founder.webp" srcset="img/founder-sm.webp 864w,img/founder.webp 1440w" sizes="(max-width:899px) 130vw,62vw" width="1440" height="1472" fetchpriority="high" alt="Gründerin von SHATTO Creative Studio"></div></div>
+    <div class="tiles late"></div>
+  </div>
+  <script>/* start the entrance only when the portrait is ready (3 s at most) */
+  {const s=document.getElementById('stage'),go=()=>s.classList.remove('hold');s.classList.add('hold');
+  Promise.all([...s.querySelectorAll('.figure img')].map(i=>i.decode().catch(()=>{}))).then(go);setTimeout(go,3000)}</script>
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="copy">
+    <p class="kicker late" data-t="kicker">Digitalstudio für Design, Web &amp; KI</p>
+    <h1 id="headline"><span><b>Wir bauen</b></span> <span><b>digitale</b></span> <span><b>Marken.</b></span></h1>
+    <p class="lead late"><span data-t="lead">Strategie, Design, Entwicklung und Automatisierung für Marken, die wachsen wollen.</span></p>
+    <div class="cta late">
+      <a class="btn" href="#contact"><span data-t="start">Projekt starten</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg></a>
+      <button class="play" id="play"><i><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i><span data-t="reel">Showreel ansehen</span></button>
+    </div>
+  </div>
+  <div class="tiles m late"></div>
+  <ul class="pillars late" id="pillars"></ul>
+</section>
+
+<style>
+.next{padding:clamp(64px,9vw,130px) var(--gutter)}
+.next>p{margin:0 0 36px;color:var(--muted);max-width:60ch}
+.next section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 40px;align-items:end;padding:clamp(26px,3.6vw,52px) 0;border-top:1px solid #34373d}
+.next h2{margin:0;font:800 clamp(27px,5vw,76px)/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;overflow-wrap:break-word}
+.next section p{margin:0;color:var(--muted);font-size:clamp(16px,1.3vw,20px)}
+@media(max-width:899px){.next section{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:36px;max-width:min(460px,calc(100vw - 40px));background:var(--blue);color:#fff}
+dialog::backdrop{background:rgba(10,11,14,.82)} dialog h2{margin:0 0 10px;font:800 30px/1.1 var(--font-display);letter-spacing:-.02em} dialog p{margin:0 0 24px}
+dialog .btn{background:var(--ground)}
+</style>
+<style>
+/* Services: five full-width scenes. Fields are cut at the same 12.4 degree angle as the blue plane in the hero */
+.services{position:relative;overflow:clip;padding-top:clamp(72px,9vw,150px)}
+.services>header{padding:0 var(--gutter);margin-bottom:clamp(30px,5vw,80px);display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+.services>header h2{margin:0;font:800 clamp(34px,7.4vw,124px)/.95 var(--font-display);letter-spacing:-.04em;text-transform:uppercase}
+.services>header p{margin:0 0 .6em;color:var(--muted);font-size:clamp(17px,1.4vw,22px);text-wrap:balance}
+.srv{--ink:#fff;--soft:rgba(255,255,255,.86);position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;min-height:min(50vw,860px);padding:clamp(40px,5vw,90px) var(--gutter);margin-bottom:clamp(50px,6vw,110px);color:var(--ink);scroll-margin-top:72px}
+.srv::before{content:"";position:absolute;z-index:-2;top:0;bottom:0;transform:skewX(-12.4deg);transition:clip-path 1.5s cubic-bezier(.6,0,.15,1);clip-path:inset(0)}
+.js .srv:not(.in)::before{clip-path:inset(0 100% 0 0)}.js .srv.flip:not(.in)::before{clip-path:inset(0 0 0 100%)}
+.num{position:absolute;z-index:-1;top:.05em;font:800 clamp(150px,29vw,520px)/.8 var(--font-display);letter-spacing:-.07em;color:rgba(255,255,255,.1);pointer-events:none;user-select:none}
+.txt{position:relative;z-index:2}
+.srv h3{margin:0 0 20px;font:800 clamp(34px,4.5vw,78px)/.98 var(--font-display);letter-spacing:-.04em;text-wrap:balance}
+.txt>p{margin:0 0 26px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:var(--soft);max-width:32em;text-wrap:pretty}
+.txt ul{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;font-weight:600;font-size:clamp(15px,1.15vw,18px);line-height:1.35}
+.txt li{padding:11px 0;border-top:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.srv .open{border-color:var(--ink)}
+.obj{position:relative;z-index:1;aspect-ratio:1;width:100%;max-width:820px;justify-self:center}
+.obj img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform 1.9s cubic-bezier(.2,.75,.15,1),opacity .9s ease-out;transition-delay:calc(.15s + var(--k)*.16s);translate:calc(var(--mx,0)*var(--k)*13px) calc(var(--my,0)*var(--k)*10px + var(--sy,0)*(1 + var(--k)*.45)*1px)}
+.js .srv:not(.in) .obj img{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r,0deg)) scale(.9)}
+.s-design::before{left:-20%;right:19%;background:linear-gradient(100deg,#0b3ee6,var(--blue) 70%)}
+.s-design .num{left:calc(var(--gutter) - .04em)}.s-design .txt{grid-column:1/7}.s-design .obj{grid-column:7/-1;grid-row:1;width:112%;margin-right:-8%}
+.s-websites::before{left:30%;right:-20%;background:var(--graphite)}
+.s-websites .num{right:var(--gutter);color:rgba(255,255,255,.06)}.s-websites .obj{grid-column:1/7;width:114%;margin-left:-6%}.s-websites .txt{grid-column:7/-1;padding-left:4vw}
+.s-automation{min-height:min(58vw,980px)}
+.s-automation::before{inset:0;transform:none;clip-path:none!important;background:radial-gradient(46% 58% at 50% 48%,#1546d8 0,#0c2a86 34%,transparent 74%);transition:opacity 1.8s}.js .s-automation:not(.in)::before{opacity:0}
+.s-automation .num{left:50%;translate:-50% 0;top:-.02em;color:rgba(255,255,255,.07)}
+.s-automation .obj{grid-column:4/10;grid-row:1;width:104%}
+.s-automation .txt{grid-column:1/-1;grid-row:1;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:42vw;align-items:end;pointer-events:none}.s-automation .txt>*{pointer-events:auto}
+.s-automation h3{align-self:start;grid-column:1/-1;font-size:clamp(34px,5.6vw,100px);max-width:8.6em}
+.s-automation .txt>p{margin:0}.s-automation .txt ul{grid-template-columns:minmax(0,1fr);margin:0}.s-automation .open{margin-top:20px;align-self:start}
+.s-consulting{--ink:#0a0b0e;--soft:#0a0b0e}
+.s-consulting::before{left:-20%;right:27%;background:var(--terracotta)}
+.s-consulting .num{left:calc(var(--gutter) - .04em);color:rgba(10,11,14,.1)}.s-consulting .txt{grid-column:1/7}.s-consulting .obj{grid-column:7/-1;grid-row:1;margin-left:-6%;width:110%}
+.s-consulting .txt>p,.s-consulting .txt ul{font-weight:600}
+/* apps: still a test, so a lighter, outlined scene */
+.s-apps{min-height:0;margin-bottom:0}
+.s-apps::before{left:34%;right:-20%;border:2px dashed rgba(255,255,255,.34);background:none}
+.s-apps .num{display:none}.s-apps .obj{grid-column:1/6;max-width:560px}.s-apps .txt{grid-column:6/-1;padding-left:6vw}
+.beta{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;padding:7px 16px;border-radius:99px;background:var(--terracotta);color:#fff;font-weight:700;font-size:19px}
+.beta::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}
+@media(min-width:900px) and (max-width:1199px){.txt ul{gap:0 18px;font-size:14.5px}.srv{min-height:56vw}}
+@media(max-width:899px){
+  .services>header{grid-template-columns:minmax(0,1fr)}
+  .srv,.s-automation{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:0 48px;margin-bottom:72px}
+  .srv::before{left:-30%;right:-30%;top:27vw;transform:skewY(-7deg);bottom:0}.s-websites::before,.s-consulting::before,.s-design::before{left:0;right:0}.s-automation::before{top:0;transform:none;background:radial-gradient(90% 34% at 50% 21%,#1546d8 0,#0c2a86 36%,transparent 76%)}
+  .s-apps::before{left:0;right:0;border-inline:0}
+  .srv .obj{order:-1;width:min(94vw,600px);margin:0 auto -2vw;max-width:none;align-self:center}
+  .srv .txt{padding:0}.srv .num{font-size:40vw;left:auto;right:calc(var(--gutter) - .05em);top:auto;bottom:48px;translate:none}
+  .s-automation .txt{display:block}.s-automation .txt>p{margin:0 0 26px}.s-automation .txt ul{margin:0 0 20px}
+  .srv h3,.s-automation h3{font-size:clamp(34px,10vw,66px)}
+}
+@media(max-width:479px){.txt ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="services" id="services"><header><h2 data-sec="0"></h2><p data-sec="0"></p></header><div id="srv"></div></section>
+
+<style>
+/* Selected work: a showroom. Every project is a pinned full-screen scene; the next one slides over it with a slanted edge */
+.work{position:relative;padding-top:clamp(72px,9vw,150px)}
+.work>header{padding:0 var(--gutter);margin-bottom:clamp(30px,4vw,64px);display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+.work h2{margin:0;font:800 clamp(34px,7.4vw,124px)/.95 var(--font-display);letter-spacing:-.04em;text-transform:uppercase}
+.work>header p{margin:0 0 .6em;color:var(--muted);font-size:clamp(17px,1.4vw,22px);text-wrap:balance}
+.slot{position:relative;height:250svh;margin-bottom:-100svh;pointer-events:none;scroll-margin-top:-92px}.slot:last-child{height:150svh;margin-bottom:0}
+.case{--t:1;--o:0;--ink:#fff;--soft:rgba(255,255,255,.86);--s:min(1vw,1.72svh);position:sticky;top:0;height:100svh;overflow:hidden;color:var(--ink);pointer-events:auto;perspective:1700px;background:var(--bg);clip-path:polygon(0 calc((1 - var(--t))*14vw),100% 0,100% 100%,0 100%)}
+.case::after{content:"";position:absolute;inset:0;z-index:9;background:#07080a;opacity:calc(var(--o)*.72);pointer-events:none}
+.case>*{position:absolute}
+.c-localoo{--bg:linear-gradient(112deg,#0a35d8,var(--blue) 60%)}
+.c-ukrkamish{--bg:linear-gradient(112deg,#24262a,#34373d)}
+.c-pyltsa{--bg:linear-gradient(112deg,#b84f17,var(--terracotta) 55%);--ink:#0a0b0e;--soft:#0a0b0e}
+.c-golden{--bg:linear-gradient(transparent 80%,#0a0b0e),radial-gradient(56% 76% at 46% 62%,#7a3512,transparent 78%),radial-gradient(50% 70% at 12% 100%,#0c2158,transparent 75%),#0a0b0e}
+.name{z-index:1;left:var(--gutter);top:calc(72px + 2svh);margin:0;font:800 100px/.82 var(--font-display);letter-spacing:-.055em;white-space:nowrap;transform:translateX(calc((1 - var(--t))*18vw))}
+.desk{z-index:2;display:block;width:calc(57*var(--s));left:calc(50% - 18*var(--s));top:calc(50% - 13.5*var(--s));border-radius:calc(.9*var(--s));overflow:hidden;background:#121419;box-shadow:0 calc(3.5*var(--s)) calc(7*var(--s)) rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14);transform-origin:30% 100%;transform:translateY(calc((1 - var(--t))*26svh)) rotateX(calc(5deg + (1 - var(--t))*34deg)) rotateY(calc(-13deg - (1 - var(--t))*16deg)) rotateZ(1.5deg)}
+.desk i{display:flex;gap:calc(.5*var(--s));padding:calc(.85*var(--s)) calc(1.1*var(--s));background:#1a1d23}
+.desk i::before,.desk i::after,.desk i b{content:"";width:calc(.75*var(--s));height:calc(.75*var(--s));border-radius:50%;background:var(--terracotta)}.desk i b{background:#fff}.desk i::after{background:#2a66ff}
+.desk .pic{display:block;overflow:hidden}.desk img{display:block;width:100%;height:auto;transition:scale 1.1s cubic-bezier(.2,.8,.2,1)}.desk:hover img{scale:1.05}
+.case .handset{position:absolute;z-index:3;width:calc(19.5*var(--s));padding:calc(.62*var(--s));border-radius:calc(3.1*var(--s));left:calc(50% + 24.5*var(--s));top:calc(50% - 15.5*var(--s));transform:translateY(calc((1 - var(--t))*70svh)) rotateY(calc(-15deg + (1 - var(--t))*40deg)) rotateX(4deg) rotateZ(2.5deg);transition:none}
+.case .screen{border-radius:calc(2.5*var(--s))}.case .screen::after{height:calc(1.25*var(--s));top:calc(.6*var(--s))}
+.facts{z-index:4;left:var(--gutter);bottom:clamp(28px,6svh,70px);width:min(25vw,400px);display:grid;gap:12px;justify-items:start}
+.facts p{margin:0}.facts .kind{font-weight:700;font-size:clamp(16px,1.25vw,20px)}.facts .about-it{color:var(--soft);font-size:clamp(15.5px,1.15vw,18.5px);line-height:1.5}
+.c-pyltsa .about-it{font-weight:600}
+.tag{border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;font-weight:600;font-size:14px}
+.open{display:inline-flex;align-items:center;gap:12px;justify-self:start;min-height:48px;font-weight:700;font-size:19px;border-bottom:3px solid var(--terracotta);transition:gap .3s}
+.open svg{width:15px;flex:none}.open:hover{gap:20px}
+.case .open{border-color:var(--ink)}
+@media(min-width:900px){ /* mirrored scenes */
+  .c-ukrkamish .desk,.c-golden .desk{left:auto;right:calc(50% - 17*var(--s));transform-origin:70% 100%;transform:translateY(calc((1 - var(--t))*26svh)) rotateX(calc(5deg + (1 - var(--t))*34deg)) rotateY(calc(13deg + (1 - var(--t))*16deg)) rotateZ(-1.5deg)}
+  .c-ukrkamish .handset,.c-golden .handset{left:auto;right:calc(50% + 24.5*var(--s));transform:translateY(calc((1 - var(--t))*70svh)) rotateY(calc(15deg - (1 - var(--t))*40deg)) rotateX(4deg) rotateZ(-2.5deg)}
+  .c-ukrkamish .facts,.c-golden .facts{left:auto;right:var(--gutter)}
+}
+@media(min-width:900px) and (max-height:640px){.facts .about-it{display:none}}
+@media(max-width:899px){ /* phone: flowing scenes, the handset is the star */
+  .work>header{grid-template-columns:minmax(0,1fr)}
+  .slot,.slot:last-child{height:auto;margin:0;scroll-margin-top:-30px}.slot+.slot{margin-top:-9vw}
+  .case{--s:1vw;position:relative;height:auto;padding:calc(14vw + 14px) var(--gutter) calc(17vw + 10px);overflow:clip;clip-path:polygon(0 10vw,100% 0,100% 100%,0 100%);display:grid;grid-template-columns:minmax(0,1fr)}
+  .case::after{display:none}.case>*{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .name{transform:none;justify-self:start}
+  .desk{width:108vw;margin:-2vw calc(var(--gutter)*-1) 0 0;left:2vw;transform:rotateX(8deg) rotateY(-12deg) rotateZ(1.5deg) translateY(calc((1 - var(--t))*60px))}
+  .c-golden{--bg:radial-gradient(90% 38% at 60% 46%,#7a3512,transparent 80%),#0a0b0e}
+  .case .handset{position:relative;left:auto;top:auto;width:min(58vw,330px);padding:8px;border-radius:40px;justify-self:end;margin-top:-19vw;transform:translateY(calc((1 - var(--t))*120px)) rotateY(-13deg) rotateX(4deg) rotateZ(2.5deg)}
+  .c-ukrkamish .handset,.c-golden .handset{right:auto;justify-self:start;transform:translateY(calc((1 - var(--t))*120px)) rotateY(13deg) rotateX(4deg) rotateZ(-2.5deg)}
+  .c-ukrkamish .desk,.c-golden .desk{left:-8vw;transform:rotateX(8deg) rotateY(12deg) rotateZ(-1.5deg) translateY(calc((1 - var(--t))*60px))}
+  .case .screen{border-radius:33px}.case .screen::after{height:18px;top:8px}
+  .facts{width:100%;margin-top:40px}.facts .kind{font-size:18px}.facts .about-it{font-size:17px}
+}
+.gallery{width:min(1120px,calc(100vw - 32px));max-width:none;padding:20px;background:#15171c}
+.gallery .bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}.gallery h2{margin:0 auto 0 0}
+.gallery .bar button{width:48px;height:48px;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;font-size:20px;line-height:1}.gallery .bar button:hover{background:#fff;color:var(--ground)}
+.slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides img{flex:none;height:min(64vh,calc((100vw - 72px)*.62));width:auto;scroll-snap-align:center;display:block}
+</style>
+<section class="work" id="work">
+  <header><h2 data-sec="1"></h2><p data-sec="1"></p></header>
+  <div id="projects"></div>
+</section>
+<dialog class="gallery" id="gallery" aria-labelledby="galT"><div class="bar"><h2 id="galT">Localoo</h2><button data-step="-1" aria-label="←">←</button><button data-step="1" aria-label="→">→</button><button data-close aria-label="Schließen">✕</button></div>
+<div class="slides" tabindex="0"><img src="img/shot-localoo.webp" alt="Localoo, Desktop" loading="lazy" width="1800" height="817"><img src="img/localoo-courses.webp" alt="Localoo, Beliebte Angebote" loading="lazy" width="800" height="500"><img src="img/phone-localoo.webp" alt="Localoo, mobil" loading="lazy" width="560" height="1213"></div></dialog>
+
+<style>
+/* Process: the steps scroll on the left, one 3D scene stays and evolves on the right; the plane fills up as the project grows */
+.process{position:relative;padding:clamp(80px,10vw,170px) var(--gutter) 0}
+.process>h2{margin:0 0 clamp(10px,3vw,40px);font:800 clamp(34px,7.4vw,124px)/.95 var(--font-display);letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+.process h2 span{display:block}
+.track{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4vw}
+.steps{list-style:none;margin:0;padding:0 0 12vh}
+.steps li{min-height:74vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
+.steps b{font:800 clamp(90px,13vw,230px)/.8 var(--font-display);letter-spacing:-.07em;color:var(--blue);margin-bottom:.16em}
+.steps li:nth-child(even) b{color:var(--terracotta)}
+.steps h3{margin:0 0 14px;font:800 clamp(30px,3.6vw,62px)/1 var(--font-display);letter-spacing:-.035em}
+.steps p{margin:0;max-width:25em;font-size:clamp(17px,1.5vw,24px);line-height:1.5;color:var(--muted)}
+.steps img{display:none}
+.scene{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.gauge{position:absolute;left:17%;right:5%;top:16%;bottom:14%;transform:skewX(-12.4deg);border:2px dashed rgba(255,255,255,.28);overflow:hidden}
+.gauge i{position:absolute;inset:0;background:linear-gradient(100deg,#0627c9,var(--blue));transform:scaleY(var(--p,0));transform-origin:bottom}
+.shots{position:relative;width:min(100%,calc(100svh - 90px));aspect-ratio:1}
+.shots img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(26px) scale(.965);transition:opacity .75s ease,transform 1.1s cubic-bezier(.2,.75,.15,1)}
+.shots img.past{transform:translateY(-18px) scale(1.02)}.shots img.on{opacity:1;transform:none}
+@media(min-width:900px){.js .steps li:not(.on){opacity:.26}}
+@media(max-width:899px){.process{overflow:clip}.track{display:block}.scene{display:none}.steps{padding:0}.steps li{min-height:0;display:block;position:relative;isolation:isolate;padding:34px 0 46px}
+  .steps img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto -4vw}
+  .steps li::before{content:"";position:absolute;z-index:-1;left:24%;right:calc(var(--gutter)*-1.6);top:60px;height:min(64vw,380px);transform:skewX(-12.4deg);background:linear-gradient(to top,var(--blue) var(--f),transparent var(--f)) border-box no-repeat;border:2px dashed rgba(255,255,255,.24)}
+  .steps b{display:block;font-size:24vw;margin:0 0 .16em}}
+/* About: the founder's words, and a phone that scrolls one of her projects */
+.about{position:relative;overflow:clip;padding:clamp(90px,10vw,180px) var(--gutter);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:6vw;align-items:start}
+.about h2{margin:0 0 clamp(26px,3.4vw,56px);font:800 clamp(34px,5.2vw,94px)/.98 var(--font-display);letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+.about .who{margin:0 0 28px;font-weight:700;font-size:clamp(20px,1.9vw,32px);line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.about .bio p{margin:0 0 1.15em;max-width:38em;font-size:clamp(16.5px,1.28vw,20px);line-height:1.62;color:#d3d5db}
+.about .bio p:last-child{margin:1.7em 0 0;color:#fff;font-weight:700;font-size:clamp(20px,1.9vw,32px);line-height:1.34;letter-spacing:-.015em;max-width:24em}
+.device{position:sticky;top:104px;display:grid;justify-items:center;perspective:1500px}
+.device::before{content:"";position:absolute;left:-4%;right:-60%;top:9%;bottom:15%;transform:skewX(-12.4deg);background:linear-gradient(100deg,#a94610,var(--terracotta) 60%);transition:clip-path 1.5s cubic-bezier(.6,0,.15,1);clip-path:inset(0)}
+.js .about:not(.in) .device::before{clip-path:inset(0 0 0 100%)}
+.handset{position:relative;display:block;width:min(100%,calc((100svh - 220px)*.475),350px);aspect-ratio:.475;padding:10px;border-radius:50px;background:linear-gradient(115deg,#3f6dff,#23262d 16%,#121419 60%,#7a3512 88%,#ff8a4a);box-shadow:-26px 44px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.16);transform:rotateY(-15deg) rotateX(5deg) rotateZ(2.5deg);transition:transform 1.2s cubic-bezier(.2,.75,.15,1),opacity 1s}
+.handset:hover{transform:rotateY(-5deg) rotateX(2deg)}
+.js .about:not(.in) .handset{opacity:0;transform:translateY(120px) rotateY(-38deg) rotateX(10deg) rotateZ(8deg)}
+.screen{position:relative;display:block;height:100%;border-radius:41px;overflow:hidden;background:#140a09;box-shadow:0 0 0 4px #07080a}
+.screen::after{content:"";position:absolute;top:10px;left:50%;width:30%;height:22px;margin-left:-15%;border-radius:20px;background:#050607}
+.screen img{display:block;width:100%;height:auto;will-change:transform}
+.device .open{position:relative;z-index:1;margin-top:34px;justify-self:center;border-color:#fff}
+@media(max-width:899px){.about{display:block}.device{position:relative;top:0;margin:64px 0 0}.handset{width:min(74vw,320px)}.device::before{left:6%;right:-30%}}
+</style>
+<section class="process" id="process"><h2></h2><div class="track"><ol class="steps"></ol>
+<div class="scene" aria-hidden="true"><div class="gauge"><i></i></div><div class="shots"></div></div></div></section>
+<section class="about" id="about"><div><h2 data-t="meet"></h2><p class="who" data-t="who"></p><div class="bio"></div></div>
+<div class="device"><a class="handset" href="#pyltsa" id="handset"><span class="screen"><img src="img/pyltsa-scroll.webp" loading="lazy" width="560" height="9962" alt="" id="reelSite"></span></a><a class="open" href="#pyltsa"><span data-t="phone"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg></a></div></section>
+
+<style>
+/* Contact: the blue plane returns as the ground, the form sits on it */
+.contact{position:relative;overflow:clip;isolation:isolate;padding:clamp(120px,14vw,240px) var(--gutter) clamp(90px,10vw,170px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7vw;align-items:start;background:linear-gradient(108deg,#0627c9,var(--blue) 62%);clip-path:polygon(0 9vw,100% 0,100% 100%,0 100%)}
+.contact h2{margin:0 0 26px;font:800 clamp(38px,6.4vw,116px)/.93 var(--font-display);letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+:lang(de) .contact h2{font-size:clamp(34px,5.1vw,94px)}
+.contact .sub{margin:0 0 clamp(34px,4vw,64px);max-width:25em;font-size:clamp(18px,1.6vw,25px);line-height:1.45}
+.ways{margin:0;display:grid;gap:22px}.ways dt{font-size:15px;color:rgba(255,255,255,.82)}.ways dd{margin:2px 0 0;font-weight:700;font-size:clamp(18px,1.75vw,28px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.ways a{display:inline-block;padding:3px 0;border-bottom:2px solid rgba(255,255,255,.45);transition:border-color .25s}.ways a:hover{border-color:#fff}
+.form{position:relative;background:#0a0b0e;padding:clamp(24px,3.2vw,56px);display:grid;gap:26px;box-shadow:-18px 30px 80px rgba(2,10,60,.5)}
+.f{display:block}.f>span,.form legend{display:block;font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.f input,.f textarea{width:100%;min-height:52px;padding:12px 0;background:none;color:#fff;border:0;border-bottom:2px solid #6d727c;border-radius:0;font:500 18px/1.4 var(--font-text);transition:border-color .25s}
+.f textarea{min-height:112px;resize:vertical;display:block}.f input:hover,.f textarea:hover{border-color:#b4b7bf}.f input:focus,.f textarea:focus{outline:0;border-color:#5f8bff;box-shadow:0 2px 0 #5f8bff}
+.f :user-invalid{border-color:#ff8f57}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}.chips span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #6d727c;border-radius:99px;font-weight:600;font-size:15.5px;transition:background .2s,border-color .2s,color .2s}
+.chips label:hover span{border-color:#fff}.chips :checked+span{background:#fff;border-color:#fff;color:#0a0b0e}.chips :focus-visible+span{outline:3px solid #5f8bff;outline-offset:3px}
+.form .btn{justify-self:start;min-height:60px;padding:0 34px}.form .btn[disabled]{opacity:.6;cursor:wait}
+.form small{font-size:14px;line-height:1.5;color:var(--muted)}.form small a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.trap{position:absolute;left:-9999px}.state{margin:0;font-weight:600;line-height:1.45}.state:empty{display:none}.state a{text-decoration:underline;display:inline-block}
+.thanks{display:none}.form.sent>*:not(.thanks){display:none}.form.sent .thanks{display:block}.thanks h3{margin:0 0 12px;font:800 clamp(30px,3.6vw,60px)/1 var(--font-display);letter-spacing:-.035em}.thanks p{margin:0;color:var(--muted);font-size:18px}
+footer{background:#0a0b0e;padding:clamp(56px,6vw,100px) var(--gutter) 36px}
+footer .big{width:max-content;font:800 100px/.8 var(--font-display);letter-spacing:-.06em;white-space:nowrap;margin:0 0 clamp(30px,4vw,60px)}
+footer .row{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between;border-top:1px solid #34373d;padding-top:26px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 30px}footer nav a{padding:10px 0;font-weight:600}footer nav a:hover{text-decoration:underline;text-underline-offset:5px}footer small{font-size:14.5px;color:var(--muted)}
+/* legal texts open as full pages inside the site: #impressum, #datenschutz */
+.legal{position:fixed;inset:0;z-index:30;overflow:auto;background:#fff;color:#1b1d21;display:none}.legal.shown{display:block}
+.legal>div{max-width:800px;margin:0 auto;padding:34px 22px 90px;font-size:17px;line-height:1.65;hyphens:auto;overflow-wrap:break-word}
+.legal button{position:sticky;top:16px;float:right;min-height:46px;padding:0 22px;border-radius:99px;background:#0a0b0e;color:#fff;font-weight:700;hyphens:none}.legal button:focus-visible{outline-color:var(--blue)}
+.legal h2{font:800 clamp(32px,6vw,60px)/1 var(--font-display);letter-spacing:-.04em;margin:70px 0 30px;clear:both;hyphens:manual}.legal h3{font-size:21px;line-height:1.3;margin:38px 0 8px}.legal p{margin:0 0 14px}.legal a{color:#0b3ee6;text-decoration:underline}.legal ul{padding-left:22px}
+.legal mark{background:#ffd9c2;color:#7a2f06;font-weight:700;padding:1px 5px}.legal .note{font-size:15px;color:#555a63}
+dialog.film{width:min(1400px,calc(100vw - 28px));max-width:none;padding:0;background:#0a0b0e;overflow:visible}.film video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 124px);object-fit:contain}.film button{position:absolute;right:0;top:-54px;width:46px;height:46px;border-radius:50%;background:#fff;color:#0a0b0e;font-size:19px}
+@media(max-width:899px){.contact{display:block}.form{margin:56px calc(var(--gutter)*-1 + 8px) 0}.form .btn{justify-self:stretch}footer .row{display:block}footer small{display:block;margin-top:18px}}
+</style>
+<section class="contact" id="contact"><div><h2 data-sec="3"></h2><p class="sub" data-sec="3"></p>
+<dl class="ways"><div><dt data-t="w_mail"></dt><dd><a href="mailto:chiba.tati31@gmail.com">chiba.tati31@gmail.com</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shatto_creative_studio/" target="_blank" rel="noopener">@shatto_creative_studio</a></dd></div><div><dt>Telegram</dt><dd>Aleksandrovna</dd></div></dl></div>
+<form class="form" name="projekt" method="POST" data-netlify="true" netlify-honeypot="website"><input type="hidden" name="form-name" value="projekt"><input type="hidden" name="sprache" id="formLang" value="de">
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="f"><span data-t="f_name"></span><input name="name" type="text" required autocomplete="name"></label><label class="f"><span data-t="f_email"></span><input name="email" type="email" required autocomplete="email" inputmode="email"></label><label class="f"><span data-t="f_company"></span><input name="company" type="text" autocomplete="organization"></label>
+<fieldset><legend data-t="f_service"></legend><div class="chips"><label><input type="checkbox" name="leistung[]" value="UI/UX Design"><span data-s="design.0"></span></label><label><input type="checkbox" name="leistung[]" value="Webdesign & Entwicklung"><span data-s="websites.0"></span></label><label><input type="checkbox" name="leistung[]" value="KI & Automatisierung"><span data-s="automation.0"></span></label><label><input type="checkbox" name="leistung[]" value="Digitale Beratung"><span data-s="consulting.0"></span></label><label><input type="checkbox" name="leistung[]" value="App-Entwicklung (Testphase)"><span data-s="apps.0"></span></label></div></fieldset>
+<label class="f"><span data-t="f_message"></span><textarea name="message" required rows="4"></textarea></label>
+<button class="btn" type="submit"><span data-t="f_send"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg></button><p class="state" role="status"></p>
+<small><span data-t="f_note"></span> <a href="#datenschutz" data-t="privacy"></a></small>
+<div class="thanks" tabindex="-1"><h3 data-t="f_ok"></h3><p data-t="f_okp"></p></div></form></section>
+</main>
+<footer><p class="big" aria-hidden="true">SHATTO</p><div class="row"><nav aria-label="Rechtliches"><a href="https://www.instagram.com/shatto_creative_studio/" target="_blank" rel="noopener">Instagram</a><a href="#impressum" data-t="imprint"></a><a href="#datenschutz" data-t="privacy"></a></nav><small>© <span id="year">2026</span> SHATTO Creative Studio</small></div></footer>
+<div class="legal" id="impressum" lang="de" role="dialog" aria-modal="true" aria-label="Impressum"><div><button type="button" data-back data-t="back"></button><h2>Impressum</h2><p class="note" data-t="lawnote"></p>
+<h3>Angaben gemäß § 5 DDG</h3><p><mark>Vorname Nachname</mark><br>SHATTO Creative Studio<br><mark>Straße und Hausnummer</mark><br><mark>PLZ und Ort</mark><br>Deutschland</p>
+<h3>Kontakt</h3><p>Telefon: <mark>Telefonnummer</mark><br>E-Mail: <a href="mailto:chiba.tati31@gmail.com">chiba.tati31@gmail.com</a></p>
+<h3>Umsatzsteuer-ID / Wirtschafts-ID</h3><p><mark>USt-IdNr. oder Wirtschafts-Identifikationsnummer eintragen, falls vorhanden, sonst Abschnitt streichen</mark></p>
+<h3>Verbraucherstreitbeilegung</h3><p><mark>Bitte bestätigen:</mark> Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<h3>Bildnachweise</h3><p>3D-Illustrationen, Showreel und Musik: eigens für SHATTO Creative Studio erstellt. Projektansichten: Arbeiten von SHATTO Creative Studio. Das Porträt wurde mithilfe von KI erstellt bzw. bearbeitet. <mark>Bitte prüfen</mark></p></div></div>
+<div class="legal" id="datenschutz" lang="de" role="dialog" aria-modal="true" aria-label="Datenschutzerklärung"><div><button type="button" data-back data-t="back"></button><h2>Datenschutz&shy;erklärung</h2><p class="note" data-t="lawnote"></p>
+<h3>1. Verantwortliche Stelle</h3><p><mark>Vorname Nachname</mark>, SHATTO Creative Studio<br><mark>Straße und Hausnummer, PLZ und Ort</mark><br>E-Mail: <a href="mailto:chiba.tati31@gmail.com">chiba.tati31@gmail.com</a></p>
+<h3>2. Das Wichtigste in Kürze</h3><p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften von fremden Servern. Personenbezogene Daten verarbeiten wir nur, soweit das für den Betrieb der Website und die Beantwortung Ihrer Anfragen nötig ist.</p>
+<h3>3. Hosting und Server-Logfiles</h3><p>Die Website wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, gehostet. Beim Aufruf verarbeitet Netlify technisch notwendige Daten, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer, Browsertyp und Betriebssystem. Zweck ist die sichere und fehlerfreie Auslieferung der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem stabilen und sicheren Betrieb).</p><p>Mit Netlify gilt ein Vertrag zur Auftragsverarbeitung (Data Processing Agreement). Netlify ist nach eigenen Angaben unter dem EU-U.S. Data Privacy Framework zertifiziert und verwendet ergänzend Standardvertragsklauseln der EU-Kommission. Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">netlify.com/privacy</a>.</p>
+<h3>4. Kontaktformular</h3><p>Wenn Sie uns über das Formular schreiben, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht, die gewählte Sprache sowie freiwillige Angaben (Unternehmen, gewünschte Leistung), um Ihre Anfrage zu bearbeiten. Die Daten werden über Netlify Forms entgegengenommen, dort gespeichert und uns per E-Mail weitergeleitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag zielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Beantwortung von Anfragen).</p>
+<h3>5. Kontakt per E-Mail</h3><p>Unser Postfach wird bei Gmail geführt, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei können Daten auch in den USA verarbeitet werden. Rechtsgrundlagen sind dieselben wie beim Kontaktformular. Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+<h3>6. Lokale Speicherung im Browser</h3><p>Ihre Sprachauswahl merken wir uns im lokalen Speicher Ihres Browsers (Eintrag „shatto-lang“). Der Eintrag bleibt auf Ihrem Gerät, enthält keine personenbezogenen Daten und lässt sich jederzeit über die Browsereinstellungen löschen. Das Speichern ist für die von Ihnen gewünschte Sprachanzeige erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<h3>7. Links zu Instagram und zu Projekten</h3><p>Wir verlinken auf unser Instagram-Profil und auf Websites aus unserem Portfolio. Es handelt sich um einfache Links: Erst wenn Sie sie anklicken, werden Daten an den jeweiligen Anbieter übertragen. Für Instagram ist die Meta Platforms Ireland Limited, Dublin, Irland, verantwortlich.</p>
+<h3>8. Speicherdauer</h3><p>Anfragen löschen wir, sobald sie abschließend bearbeitet sind und keine gesetzlichen Aufbewahrungspflichten bestehen. Kommt ein Vertrag zustande, gelten die handels- und steuerrechtlichen Aufbewahrungsfristen.</p>
+<h3>9. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Erteilte Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</p><p><b>Widerspruchsrecht (Art. 21 DSGVO): Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie der Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</b></p>
+<h3>10. Beschwerderecht</h3><p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa bei der Behörde Ihres Wohnorts oder der für uns zuständigen: <mark>Landesdatenschutzbehörde des Bundeslandes eintragen</mark>.</p>
+<h3>11. Pflicht zur Bereitstellung, automatisierte Entscheidungen</h3><p>Die Angaben im Formular sind freiwillig; ohne Name, E-Mail-Adresse und Nachricht können wir Ihre Anfrage jedoch nicht beantworten. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
+<p class="note">Stand: Dezember 2026</p></div></div>
+<dialog id="reel" class="film" aria-label="SHATTO Showreel"><button type="button" id="reelX">✕</button><video id="film" controls playsinline preload="none" poster="img/showreel-poster.webp" src="showreel.mp4"></video></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ids=['home','services','work','about','contact'];
+const services=['design','websites','automation','consulting']; // hero images, same order as text.scope
+const text={
+ de:{"w_mail": "E-Mail", "f_name": "Name", "f_email": "E-Mail", "f_company": "Unternehmen (optional)", "f_service": "Wobei können wir helfen?", "f_message": "Ihr Projekt", "f_send": "Projekt starten", "f_note": "Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten.", "f_ok": "Danke!", "f_okp": "Ihre Anfrage ist angekommen. Wir melden uns per E-Mail bei Ihnen.", "f_err": "Das Senden hat nicht geklappt. Schicken Sie uns die Anfrage bitte per E-Mail:", "f_prev": "Das ist die Vorschau: Hier wird nichts verschickt. Auf der fertigen Website kommt die Anfrage direkt an. Bis dahin:", "f_open": "E-Mail mit diesen Angaben öffnen", "imprint": "Impressum", "privacy": "Datenschutz", "back": "Zurück zur Website", "lawnote": "",
+  mob:"mobile Version","proc": ["Denken.", "Gestalten.", "Verändern."], "steps": [["Entdecken", "Wir verstehen Ihr Unternehmen, Ihre Zielgruppe und Ihre Ziele."], ["Strategie", "Wir entwickeln die passende digitale Richtung."], ["Design", "Wir schaffen unverwechselbare visuelle Erlebnisse."], ["Entwicklung", "Aus Konzepten werden funktionierende Produkte."], ["Launch & Optimierung", "Wir testen, veröffentlichen und verbessern das Ergebnis."]], "meet": "Die Gründerin kennenlernen", "who": "Tatiana, Gründerin und Creative Director von SHATTO Creative Studio", "phone": "Pyltsa 2.0 ansehen", "bio": ["Ich bin in Deutschland zertifizierte Spezialistin für UI/UX-Design. Meine Leidenschaft gilt Design, digitalen Technologien und Innovation. Ich verbinde kreatives Denken, moderne Entwicklungswerkzeuge und die Möglichkeiten der künstlichen Intelligenz, um digitale Produkte der nächsten Generation zu schaffen.", "Ich verfolge die Entwicklung von Technologie und KI kontinuierlich, integriere neue Möglichkeiten in meine Arbeitsprozesse und sehe künstliche Intelligenz nicht nur als Werkzeug, sondern als Chance, gewohnte Ansätze in Design und Business neu zu denken.", "Ich bin überzeugt: Gutes Design ist mehr als Ästhetik. Es bedeutet Funktionalität, eine durchdachte User Experience und die Fähigkeit, Lösungen zu schaffen, mit denen Unternehmen wachsen und sich abheben.", "Mein Ansatz beruht auf Neugier, ständiger Weiterentwicklung und dem Wunsch, über das Gewohnte hinauszublicken.", "Ich folge der digitalen Zukunft nicht nur. Ich gestalte Produkte mit einer neuen Vision und nutze dafür schon heute die Möglichkeiten der Technologie."],
+  "beta": "Testphase", "pilot": "Testprojekt anfragen", "s": {"design": ["UI/UX Design", "Oberflächen, die auf Anhieb verstanden werden: von der ersten Nutzerfrage bis zum fertigen Designsystem.", ["UX Research", "User Interface Design", "Wireframes", "Interaktive Prototypen", "Designsysteme", "Mobile & Web-Anwendungen"]], "websites": ["Webdesign & Entwicklung", "Websites mit eigenem Charakter, schnell geladen und auf jedem Gerät durchdacht.", ["Landingpages", "Unternehmenswebsites", "E-Commerce", "Responsive Design", "Webflow & moderne Weblösungen", "Website-Optimierung"]], "automation": ["KI & Automatisierung", "Wiederkehrende Aufgaben laufen im Hintergrund, damit Ihr Team Zeit für das Wesentliche hat.", ["KI-gestützte Geschäftslösungen", "Instagram-Automatisierung", "Workflow-Automatisierung", "KI-Content-Workflows", "Optimierung von Geschäftsprozessen"]], "consulting": ["Digitale Beratung", "Ein klarer Blick von außen und ein Plan, welche digitalen Schritte sich für Sie lohnen.", ["Digitalstrategie", "Markenentwicklung", "UX-Beratung", "Digitalisierung von Unternehmen", "Creative Direction"]], "apps": ["App-Entwicklung", "Dieses Angebot befindet sich gerade in der Testphase. Sie haben eine App-Idee? Testen wir sie gemeinsam.", ["App-Konzept & Prototyp", "Testversion mit Kernfunktionen"]]},
+  "head": ["Wir bauen", "digitale", "Marken."], "title": "SHATTO Creative Studio | Design, Web & KI", "desc": "Wir verbinden Strategie, Design, Technologie und intelligente Automatisierung, um digitale Erlebnisse zu schaffen, die Marken voranbringen.", "prev": "Zurück", "next": "Weiter", "langs": "Sprache", "shots": ["Localoo am Computer: Startseite mit Suche", "Localoo: beliebte Angebote", "Localoo auf dem Smartphone"], "shotAlt": "Startseite am Computer",
+  view:"Projekt ansehen",preview:"Vorschau ansehen",p:{"localoo": ["Digitale Plattform, DE / RU / EN", "Kurse, Hobbys, Vereine und Events in der eigenen Stadt entdecken: mit Suche nach Ort, Kategorie, Alter und Sprache.", "In Entwicklung"], "ukrkamish": ["Unternehmenswebsite, UA / RU / EN", "Hochwertiger Auftritt für natürliche Reetdächer und traditionelles Handwerk.", "Website-Redesign"], "pyltsa": ["Markenwebsite, DE / RU", "Café und Blumenboutique in einem: Kaffee, Sträuße und Reservierung als ein digitales Ritual.", "Konzept"], "golden": ["Website mit Buchung, UA / RU / EN", "Dunkles Editorial-Design für Tarot und Numerologie, mit Terminanfrage und interaktiver Karte des Tages.", "Online"]},
+  nav:['Start','Leistungen','Projekte','Über uns','Kontakt'],ask:'Projekt anfragen',start:'Projekt starten',reel:'Showreel ansehen',
+  kicker:'Digitalstudio für Design, Web & KI',lead:'Strategie, Design, Entwicklung und Automatisierung für Marken, die wachsen wollen.',
+  scope:['UI/UX Design','Websites','KI-Automation','Beratung'],pillars:[['Design.','UI/UX & Marken'],['Entwicklung.','Websites & Shops'],['Automation.','KI & Abläufe']],
+  sec:[['Was wir tun.','Digitale Lösungen, die Unternehmen voranbringen.'],['Ausgewählte Projekte.','Digitale Erlebnisse, mit Sinn gestaltet.'],['Kreativität trifft Technologie.','Ein unabhängiges digitales Kreativstudio.'],['Lassen Sie uns Großes schaffen.','Sie haben eine Idee? Machen wir etwas Außergewöhnliches daraus.']],
+  close:'Schließen',menu:'Menü',alt:'Gründerin von SHATTO Creative Studio'},
+ en:{"w_mail": "Email", "f_name": "Name", "f_email": "Email", "f_company": "Company (optional)", "f_service": "What can we help with?", "f_message": "Your project", "f_send": "Start your project", "f_note": "We use your details only to answer your enquiry.", "f_ok": "Thank you!", "f_okp": "Your enquiry has arrived. We will reply by email.", "f_err": "Sending did not work. Please email us your enquiry:", "f_prev": "This is the preview, so nothing is sent from here. On the finished website the enquiry arrives directly. Until then:", "f_open": "Open an email with these details", "imprint": "Imprint", "privacy": "Privacy", "back": "Back to the website", "lawnote": "This legal text is provided in German; the German version is binding.",
+  mob:"mobile version","proc": ["Think.", "Create.", "Transform."], "steps": [["Discover", "Understanding the business, audience and objectives."], ["Strategy", "Developing the right digital direction."], ["Design", "Creating distinctive visual experiences."], ["Development", "Turning concepts into functional products."], ["Launch & Optimise", "Testing, launching and improving the result."]], "meet": "Meet the founder", "who": "Tatiana, founder and Creative Director of SHATTO Creative Studio", "phone": "View Pyltsa 2.0", "bio": ["I am a UI/UX design specialist, certified in Germany. I am passionate about design, digital technology and innovation. I bring together creative thinking, modern development tools and the possibilities of artificial intelligence to create next-generation digital products.", "I follow the progress of technology and AI closely, build new possibilities into my own workflows and see artificial intelligence not simply as a tool, but as a chance to rethink familiar approaches to design and business.", "I believe good design is about more than aesthetics. It is functionality, a considered user experience and the ability to create solutions that help businesses grow and stand out.", "My approach is built on curiosity, constant development and the drive to look beyond the familiar.", "I don’t just follow the digital future. I create products with a new vision, using what technology makes possible today."],
+  "beta": "Test phase", "pilot": "Request a test project", "s": {"design": ["UI/UX Design", "Interfaces people understand at first glance, from the first user question to the finished design system.", ["UX Research", "User Interface Design", "Wireframing", "Interactive Prototypes", "Design Systems", "Mobile & Web Applications"]], "websites": ["Web Design & Development", "Websites with a character of their own, fast to load and considered on every device.", ["Landing Pages", "Corporate Websites", "E-commerce", "Responsive Design", "Webflow & Modern Web Solutions", "Website Optimisation"]], "automation": ["AI & Business Automation", "Recurring tasks run in the background, so your team has time for what matters.", ["AI-powered Business Solutions", "Instagram Automation", "Workflow Automation", "AI Content Workflows", "Business Process Optimisation"]], "consulting": ["Digital Consulting", "A clear outside view and a plan for the digital steps that are worth taking.", ["Digital Strategy", "Brand Development", "UX Consulting", "Business Digitalisation", "Creative Direction"]], "apps": ["App Development", "This service is currently in its test phase. Have an app idea? Let’s test it together.", ["App concept & prototype", "Test version with core features"]]},
+  "head": ["We create", "digital", "brands."], "title": "SHATTO Creative Studio | Design, Web & AI", "desc": "We combine strategy, design, technology and intelligent automation to create digital experiences that move brands forward.", "prev": "Previous", "next": "Next", "langs": "Language", "shots": ["Localoo on desktop: homepage with search", "Localoo: popular offers", "Localoo on a phone"], "shotAlt": "homepage on desktop",
+  view:"View project",preview:"View preview",p:{"localoo": ["Digital platform, DE / RU / EN", "Discover local courses, hobbies, clubs and events, with search by place, category, age and language.", "In development"], "ukrkamish": ["Company website, UA / RU / EN", "A premium website for natural reed roofing and traditional craftsmanship.", "Website redesign"], "pyltsa": ["Brand website, DE / RU", "Coffee shop and flower boutique in one: coffee, bouquets and booking as a single digital ritual.", "Concept"], "golden": ["Website with booking, UA / RU / EN", "A dark editorial design for tarot and numerology, with booking requests and an interactive card of the day.", "Live"]},
+  nav:['Home','Services','Work','About','Contact'],ask:'Request a project',start:'Start a project',reel:'Watch showreel',
+  kicker:'Digital studio for design, web & AI',lead:'Strategy, design, development and automation for brands that want to grow.',
+  scope:['UI/UX Design','Websites','AI Automation','Consulting'],pillars:[['Design.','UI/UX & brands'],['Develop.','Websites & shops'],['Automate.','AI & workflows']],
+  sec:[['What we do.','Digital solutions designed to move businesses forward.'],['Selected work.','Digital experiences, crafted with purpose.'],['Creativity meets technology.','An independent digital creative studio.'],["Let's create something great.","Have an idea? Let's turn it into something extraordinary."]],
+  close:'Close',menu:'Menu',alt:'Founder of SHATTO Creative Studio'},
+ ru:{"w_mail": "Почта", "f_name": "Имя", "f_email": "Email", "f_company": "Компания (необязательно)", "f_service": "С чем мы можем помочь?", "f_message": "Ваш проект", "f_send": "Начать проект", "f_note": "Мы используем Ваши данные только для ответа на запрос.", "f_ok": "Спасибо!", "f_okp": "Ваша заявка получена. Мы ответим по электронной почте.", "f_err": "Не удалось отправить. Пожалуйста, напишите нам на почту:", "f_prev": "Это предпросмотр, отсюда ничего не отправляется. На готовом сайте заявка придёт сразу. А пока:", "f_open": "Открыть письмо с этими данными", "imprint": "Выходные данные (Impressum)", "privacy": "Конфиденциальность", "back": "Вернуться на сайт", "lawnote": "Юридический текст приведён на немецком языке; немецкая версия имеет обязательную силу.",
+  mob:"мобильная версия","proc": ["Думать.", "Создавать.", "Менять."], "steps": [["Знакомство", "Разбираемся в Вашем бизнесе, аудитории и целях."], ["Стратегия", "Находим верное цифровое направление."], ["Дизайн", "Создаём выразительный визуальный опыт."], ["Разработка", "Превращаем концепции в работающие продукты."], ["Запуск и развитие", "Тестируем, запускаем и улучшаем результат."]], "meet": "Знакомство с основателем", "who": "Татьяна — основатель и креативный директор SHATTO Creative Studio", "phone": "Смотреть Pyltsa 2.0", "bio": ["Я сертифицированный специалист в Германии в области UI/UX-дизайна. Увлечена дизайном, цифровыми технологиями и инновациями. Объединяю креативное мышление, современные инструменты разработки и возможности искусственного интеллекта, чтобы создавать цифровые продукты нового поколения.", "Я постоянно слежу за развитием технологий и AI, интегрирую новые возможности в свои рабочие процессы и рассматриваю искусственный интеллект не просто как инструмент, а как возможность переосмыслить привычные подходы к дизайну и бизнесу.", "Я верю, что хороший дизайн — это не только эстетика. Это функциональность, продуманный пользовательский опыт и способность создавать решения, которые помогают бизнесу развиваться и выделяться.", "Мой подход основан на любознательности, постоянном развитии и стремлении смотреть за пределы привычного.", "Я не просто следую за цифровым будущим — я создаю продукты с новым видением, используя возможности технологий уже сегодня."],
+  "beta": "Режим теста", "pilot": "Предложить тестовый проект", "s": {"design": ["UI/UX дизайн", "Интерфейсы, понятные с первого взгляда: от первого вопроса пользователя до готовой дизайн-системы.", ["UX-исследования", "Дизайн интерфейсов", "Вайрфреймы", "Интерактивные прототипы", "Дизайн-системы", "Мобильные и веб-приложения"]], "websites": ["Веб-дизайн и разработка", "Сайты с собственным характером: быстро загружаются и продуманы для каждого устройства.", ["Лендинги", "Корпоративные сайты", "Интернет-магазины", "Адаптивный дизайн", "Webflow и современные веб-решения", "Оптимизация сайтов"]], "automation": ["ИИ и автоматизация бизнеса", "Повторяющиеся задачи выполняются в фоне, а у Вашей команды остаётся время на главное.", ["Бизнес-решения на базе ИИ", "Автоматизация Instagram", "Автоматизация рабочих процессов", "Создание контента с ИИ", "Оптимизация бизнес-процессов"]], "consulting": ["Цифровой консалтинг", "Ясный взгляд со стороны и план: какие цифровые шаги действительно стоит сделать.", ["Цифровая стратегия", "Развитие бренда", "UX-консалтинг", "Цифровизация бизнеса", "Креативное руководство"]], "apps": ["Разработка приложений", "Эта услуга сейчас работает в режиме теста. Есть идея приложения? Давайте проверим её вместе.", ["Концепция и прототип приложения", "Тестовая версия с основными функциями"]]},
+  "head": ["Создаём", "цифровые", "бренды."], "title": "SHATTO Creative Studio | Дизайн, веб и ИИ", "desc": "Мы соединяем стратегию, дизайн, технологии и умную автоматизацию, чтобы создавать цифровой опыт, который двигает бренды вперёд.", "prev": "Назад", "next": "Вперёд", "langs": "Язык", "shots": ["Localoo на компьютере: главная с поиском", "Localoo: популярные предложения", "Localoo на телефоне"], "shotAlt": "главная страница на компьютере",
+  view:"Смотреть проект",preview:"Смотреть превью",p:{"localoo": ["Цифровая платформа, DE / RU / EN", "Курсы, хобби, клубы и события в своём городе: поиск по месту, категории, возрасту и языку.", "В разработке"], "ukrkamish": ["Сайт компании, UA / RU / EN", "Премиальный сайт о натуральных камышовых крышах и традиционном ремесле.", "Редизайн сайта"], "pyltsa": ["Сайт бренда, DE / RU", "Кофейня и цветочный бутик в одном: кофе, букеты и бронирование как единый цифровой ритуал.", "Концепт"], "golden": ["Сайт с записью, UA / RU / EN", "Тёмный журнальный дизайн для таро и нумерологии, с заявкой на запись и интерактивной картой дня.", "Онлайн"]},
+  nav:['Главная','Услуги','Проекты','О студии','Контакты'],ask:'Обсудить проект',start:'Начать проект',reel:'Смотреть шоурил',
+  kicker:'Студия дизайна, веба и ИИ',lead:'Стратегия, дизайн, разработка и автоматизация для брендов, которые хотят расти.',
+  scope:['UI/UX дизайн','Сайты','ИИ-автоматизация','Консалтинг'],pillars:[['Дизайн.','UI/UX и бренды'],['Разработка.','Сайты и магазины'],['Автоматизация.','ИИ и процессы']],
+  sec:[['Что мы делаем.','Цифровые решения, которые двигают бизнес вперёд.'],['Избранные проекты.','Цифровой опыт, созданный со смыслом.'],['Креативность и технологии.','Независимая цифровая креативная студия.'],['Давайте создадим нечто сильное.','Есть идея? Превратим её во что-то выдающееся.']],
+  close:'Закрыть',menu:'Меню',alt:'Основательница SHATTO Creative Studio'},
+ uk:{"w_mail": "Пошта", "f_name": "Ім’я", "f_email": "Email", "f_company": "Компанія (необов’язково)", "f_service": "З чим ми можемо допомогти?", "f_message": "Ваш проєкт", "f_send": "Почати проєкт", "f_note": "Ми використовуємо Ваші дані лише для відповіді на запит.", "f_ok": "Дякуємо!", "f_okp": "Вашу заявку отримано. Ми відповімо електронною поштою.", "f_err": "Не вдалося надіслати. Будь ласка, напишіть нам на пошту:", "f_prev": "Це попередній перегляд, звідси нічого не надсилається. На готовому сайті заявка надійде одразу. А поки:", "f_open": "Відкрити лист із цими даними", "imprint": "Вихідні дані (Impressum)", "privacy": "Конфіденційність", "back": "Повернутися на сайт", "lawnote": "Юридичний текст наведено німецькою мовою; німецька версія має обов’язкову силу.",
+  mob:"мобільна версія","proc": ["Думати.", "Створювати.", "Змінювати."], "steps": [["Знайомство", "Розбираємося у Вашому бізнесі, аудиторії та цілях."], ["Стратегія", "Знаходимо правильний цифровий напрям."], ["Дизайн", "Створюємо виразний візуальний досвід."], ["Розробка", "Перетворюємо концепції на робочі продукти."], ["Запуск і розвиток", "Тестуємо, запускаємо й покращуємо результат."]], "meet": "Знайомство із засновницею", "who": "Тетяна — засновниця та креативна директорка SHATTO Creative Studio", "phone": "Дивитися Pyltsa 2.0", "bio": ["Я сертифікована в Німеччині спеціалістка з UI/UX-дизайну. Захоплююся дизайном, цифровими технологіями та інноваціями. Поєдную креативне мислення, сучасні інструменти розробки й можливості штучного інтелекту, щоб створювати цифрові продукти нового покоління.", "Я постійно стежу за розвитком технологій та ШІ, інтегрую нові можливості у свої робочі процеси й розглядаю штучний інтелект не просто як інструмент, а як можливість переосмислити звичні підходи до дизайну та бізнесу.", "Я вірю, що хороший дизайн — це не лише естетика. Це функціональність, продуманий користувацький досвід і здатність створювати рішення, які допомагають бізнесу розвиватися та вирізнятися.", "Мій підхід ґрунтується на допитливості, постійному розвитку та прагненні дивитися за межі звичного.", "Я не просто слідую за цифровим майбутнім — я створюю продукти з новим баченням, використовуючи можливості технологій уже сьогодні."],
+  "beta": "Режим тесту", "pilot": "Запропонувати тестовий проєкт", "s": {"design": ["UI/UX дизайн", "Інтерфейси, зрозумілі з першого погляду: від першого запитання користувача до готової дизайн-системи.", ["UX-дослідження", "Дизайн інтерфейсів", "Вайрфрейми", "Інтерактивні прототипи", "Дизайн-системи", "Мобільні та вебзастосунки"]], "websites": ["Вебдизайн і розробка", "Сайти з власним характером: швидко завантажуються й продумані для кожного пристрою.", ["Лендинги", "Корпоративні сайти", "Інтернет-магазини", "Адаптивний дизайн", "Webflow і сучасні вебрішення", "Оптимізація сайтів"]], "automation": ["ШІ та автоматизація бізнесу", "Повторювані завдання виконуються у фоні, а у Вашої команди лишається час на головне.", ["Бізнес-рішення на базі ШІ", "Автоматизація Instagram", "Автоматизація робочих процесів", "Створення контенту з ШІ", "Оптимізація бізнес-процесів"]], "consulting": ["Цифровий консалтинг", "Ясний погляд збоку й план: які цифрові кроки справді варто зробити.", ["Цифрова стратегія", "Розвиток бренду", "UX-консалтинг", "Цифровізація бізнесу", "Креативне керівництво"]], "apps": ["Розробка застосунків", "Ця послуга зараз працює в режимі тесту. Маєте ідею застосунку? Перевірмо її разом.", ["Концепція і прототип застосунку", "Тестова версія з основними функціями"]]},
+  "head": ["Створюємо", "цифрові", "бренди."], "title": "SHATTO Creative Studio | Дизайн, веб і ШІ", "desc": "Ми поєднуємо стратегію, дизайн, технології та розумну автоматизацію, щоб створювати цифровий досвід, який рухає бренди вперед.", "prev": "Назад", "next": "Вперед", "langs": "Мова", "shots": ["Localoo на комп’ютері: головна з пошуком", "Localoo: популярні пропозиції", "Localoo на телефоні"], "shotAlt": "головна сторінка на комп’ютері",
+  view:"Дивитися проєкт",preview:"Дивитися прев’ю",p:{"localoo": ["Цифрова платформа, DE / RU / EN", "Курси, хобі, клуби та події у своєму місті: пошук за місцем, категорією, віком і мовою.", "У розробці"], "ukrkamish": ["Сайт компанії, UA / RU / EN", "Преміальний сайт про натуральні очеретяні дахи й традиційне ремесло.", "Редизайн сайту"], "pyltsa": ["Сайт бренду, DE / RU", "Кав’ярня та квітковий бутик в одному: кава, букети й бронювання як єдиний цифровий ритуал.", "Концепт"], "golden": ["Сайт із записом, UA / RU / EN", "Темний журнальний дизайн для таро та нумерології, із заявкою на запис та інтерактивною картою дня.", "Онлайн"]},
+  nav:['Головна','Послуги','Проєкти','Про студію','Контакти'],ask:'Обговорити проєкт',start:'Почати проєкт',reel:'Дивитися шоуріл',
+  kicker:'Студія дизайну, вебу та ШІ',lead:'Стратегія, дизайн, розробка й автоматизація для брендів, які хочуть зростати.',
+  scope:['UI/UX дизайн','Сайти','ШІ-автоматизація','Консалтинг'],pillars:[['Дизайн.','UI/UX і бренди'],['Розробка.','Сайти й магазини'],['Автоматизація.','ШІ та процеси']],
+  sec:[['Що ми робимо.','Цифрові рішення, що рухають бізнес уперед.'],['Вибрані проєкти.','Цифровий досвід, створений зі змістом.'],['Креативність і технології.','Незалежна цифрова креативна студія.'],['Створімо щось велике.','Маєте ідею? Перетворимо її на щось надзвичайне.']],
+  close:'Закрити',menu:'Меню',alt:'Засновниця SHATTO Creative Studio'}
+};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let current='home';
+const mark=()=>$$('.links a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+
+$$('.langs').forEach(l=>l.innerHTML=[['de','DE'],['en','EN'],['ru','RU'],['uk','UA']].map(([k,n])=>`<button data-lang="${k}" lang="${k}">${n}</button>`).join(''));
+$$('.tiles').forEach(t=>t.innerHTML=services.map((f,i)=>`<a href="#s-${f}" style="--i:${i}"><img src="img/service-${f}.webp" alt="" data-scope="${i}" width="480" height="504"></a>`).join(''));
+/* each object is a stack of transparent layers: [x, y, rotation] is where a layer flies in from */
+const scenes=[
+ {id:'design',layers:[['-22%','16%','-7deg'],['34%','-20%','9deg'],['-30%','14%','-9deg'],['26%','26%','6deg']]},
+ {id:'websites',flip:1,layers:[['30%','-18%','6deg'],['-24%','10%','-5deg'],['0%','30%','0deg'],['46%','40%','24deg']]},
+ {id:'automation',layers:[['0%','0%','-38deg'],['0%','18%','0deg'],['0%','-22%','0deg'],['-34%','26%','-60deg'],['34%','-30%','70deg']]},
+ {id:'consulting',layers:[['32%','-14%','8deg'],['-30%','16%','-8deg'],['0%','16%','0deg']]},
+ {id:'apps',flip:1,layers:[['-10%','26%','-8deg'],['0%','-18%','0deg'],['38%','10%','7deg'],['16%','-30%','0deg']]}
+];
+$('#srv').innerHTML=scenes.map((s,n)=>`<article class="srv s-${s.id}${s.flip?' flip':''}" id="s-${s.id}"><span class="num" aria-hidden="true">0${n+1}</span>
+  <div class="obj" aria-hidden="true">${s.layers.map(([x,y,r],k)=>`<img src="img/big-${s.id}-${k}.webp" loading="lazy" alt="" width="1000" height="1000" style="--k:${k};--dx:${x};--dy:${y};--r:${r}">`).join('')}</div>
+  <div class="txt">${s.id==='apps'?'<span class="beta" data-t="beta"></span>':''}<h3 data-s="${s.id}.0"></h3><p data-s="${s.id}.1"></p><ul data-s="${s.id}.2"></ul><a class="open" href="#contact"><span data-t="${s.id==='apps'?'pilot':'ask'}"></span>@@</a></div></article>`).join('').replaceAll('@@','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg>');
+const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 14 14 2M4.500 2H14v9.500"/></svg>';
+/* url: live site; without url the project opens the in-page gallery */
+const projects=[
+ {id:'localoo',name:'Localoo',reel:5189,ratio:'1800/817'},
+ {id:'ukrkamish',name:'UkrKamish',reel:6411,ratio:'1800/875',url:'https://tangerine-sprite-237814.netlify.app'},
+ {id:'pyltsa',name:'Pyltsa 2.0',reel:9962,ratio:'1800/955',url:'https://pyltsa-website.netlify.app'},
+ {id:'golden',name:'Golden Casesnel',reel:7776,ratio:'1800/892',url:'https://goldencasesnel-website.netlify.app'}
+];
+$('#projects').innerHTML=projects.map((p,n)=>{
+  const tag=p.url?'a':'button',at=p.url?`href="${p.url}" target="_blank" rel="noopener"`:'data-gallery';
+  return `<div class="slot" id="${p.id}" style="z-index:${n+1}"><article class="case c-${p.id}"><h3 class="name">${p.name}</h3>
+  <${tag} class="desk" ${at}><i><b></b></i><span class="pic"><img src="img/shot-${p.id}.webp" srcset="img/shot-${p.id}-sm.webp 900w,img/shot-${p.id}.webp 1800w" sizes="(max-width:899px) 110vw,58vw" loading="lazy" alt="${p.name}" data-desk="${p.name}" style="aspect-ratio:${p.ratio}"></span></${tag}>
+  <${tag} class="handset" ${at}><span class="screen"><img src="img/${p.id}-scroll.webp" loading="lazy" width="560" height="${p.reel}" alt="" data-reel="${p.name}"></span></${tag}>
+  <div class="facts"><p class="kind" data-p="${p.id}.0"></p><p class="about-it" data-p="${p.id}.1"></p><span class="tag" data-p="${p.id}.2"></span><${tag} class="open" ${at}><span data-t="${p.url?'view':'preview'}"></span>${arrow}</${tag}></div></article></div>`}).join('');
+/* project names always fill the width of the scene */
+const fitFoot=()=>{const b=$('footer .big');b.style.fontSize='100px';b.style.fontSize=100*(innerWidth-2*parseFloat(getComputedStyle($('footer')).paddingLeft))/b.offsetWidth+'px'};document.fonts.ready.then(fitFoot);addEventListener('resize',fitFoot);
+const fitNames=()=>$$('.name').forEach(n=>{n.style.fontSize='100px';const free=innerWidth-2*n.getBoundingClientRect().left+(1-(+getComputedStyle(n.parentNode).getPropertyValue('--t')||0))*(innerWidth>899?innerWidth*.36:0),w=n.scrollWidth;n.style.fontSize=Math.min(100*Math.min(free,innerWidth-2*parseFloat(getComputedStyle($('.work>header')).paddingLeft))/w,innerWidth>899?innerHeight*.46:400)+'px'});
+document.fonts.ready.then(fitNames);addEventListener('resize',fitNames);
+document.documentElement.classList.add('js');
+const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>i.loading='eager');e.target.classList.add('in');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px -18% 0px'});
+$$('.srv,.about').forEach(p=>reveal.observe(p));
+/* process: whichever step crosses the middle of the screen decides which scene is shown */
+$('.steps').innerHTML=[0,1,2,3,4].map(i=>`<li style="--f:${(i+1)*20}%"><img src="img/step-${i}.webp" loading="lazy" alt="" width="1100" height="1100"><b aria-hidden="true">${i+1}</b><h3></h3><p></p></li>`).join('');
+$('.shots').innerHTML=[0,1,2,3,4].map(i=>`<img src="img/step-${i}.webp" loading="lazy" alt="" width="1100" height="1100">`).join('');
+const lis=$$('.steps li'),shots=$$('.shots img'),fill=$('.gauge i');
+const stepTo=n=>{lis.forEach((l,i)=>l.classList.toggle('on',i===n));shots.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('past',i<n)})};
+stepTo(0);
+const stepSpy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(innerWidth>899)shots.forEach(s=>s.loading='eager');stepTo(lis.indexOf(e.target))}}),{rootMargin:'-50% 0px -49% 0px'}); lis.forEach(l=>stepSpy.observe(l));
+/* phone: scrolls like a thumb would: a swipe, a pause, then glides back up; waits while hovered or off screen */
+$$('.handset').forEach((hs,n)=>{const im=hs.querySelector('img');let pos=0,from=0,to=0,t0=0,wait=1200+n*350,live=false,last=0,clock=0,hover=false;
+ const ease=x=>x<.5?4*x**3:1-((-2*x+2)**3)/2;
+ const tickPhone=ms=>{if(!live)return;const d=Math.min(60,ms-last);last=ms;if(!hover)clock+=d;
+  const view=im.parentNode.clientHeight,max=im.clientHeight-view,el=clock-t0,dur=to<from?2800:1900;
+  if(to===from){if(el>wait&&max>0){from=pos;to=pos>=max-2?0:Math.min(max,pos+view*.72);t0=clock}}
+  else{const k=Math.min(1,el/dur);pos=from+(to-from)*ease(k);if(k===1){from=to=pos;t0=clock;wait=pos?1150:1900}}
+  im.style.transform=`translate3d(0,${(-pos).toFixed(1)}px,0)`;requestAnimationFrame(tickPhone)};
+ hs.onpointerenter=e=>{if(e.pointerType==='mouse')hover=true};hs.onpointerleave=()=>hover=false;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>{const was=live;live=e[0].isIntersecting;if(live&&!was){last=performance.now();requestAnimationFrame(tickPhone)}}).observe(hs)});
+
+function setLang(k){
+  const t=text[k]||text.de; document.documentElement.lang=k;
+  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $$('#headline b').forEach((e,i)=>e.textContent=t.head[i]); document.title=t.title;
+  $('meta[name=description]').content=t.desc; $('meta[property="og:description"]').content=t.desc; $('meta[property="og:title"]').content=t.title;
+  $$('.langs').forEach(e=>e.setAttribute('aria-label',t.langs)); $$('header nav,.menu nav').forEach(e=>e.setAttribute('aria-label',t.menu));
+  $$('.slides img').forEach((e,i)=>e.alt=t.shots[i]); $$('[data-desk]').forEach(e=>e.alt=e.dataset.desk+', '+t.shotAlt); $$('[data-reel]').forEach(e=>e.alt=e.dataset.reel+', '+t.mob);
+  $('[data-step="-1"]').setAttribute('aria-label',t.prev); $('[data-step="1"]').setAttribute('aria-label',t.next); $('[data-close]').setAttribute('aria-label',t.close);
+  const links=ids.map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join('');
+  $('.links').innerHTML=links; $('.menu nav').innerHTML=links;
+  $$('[data-scope]').forEach(e=>e.alt=t.scope[e.dataset.scope]);
+  $('#pillars').innerHTML=t.pillars.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('');
+  $$('[data-sec]').forEach(e=>e.textContent=t.sec[e.dataset.sec][e.tagName==='H2'?0:1]);
+  $('.process h2').innerHTML=t.proc.map(x=>`<span>${x}</span>`).join(''); lis.forEach((l,i)=>{l.children[2].textContent=t.steps[i][0];l.children[3].textContent=t.steps[i][1]});
+  $('.bio').innerHTML=t.bio.map(x=>`<p>${esc(x)}</p>`).join(''); $('#reelSite').alt=t.phone;
+  $$('[data-s]').forEach(e=>{const [id,n]=e.dataset.s.split('.'),v=t.s[id][n];n==='2'?e.innerHTML=v.map(x=>`<li>${esc(x)}</li>`).join(''):e.textContent=v});
+  $$('[data-p]').forEach(e=>{const [id,n]=e.dataset.p.split('.');e.textContent=t.p[id][n]});
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===k));
+  $('#burger').setAttribute('aria-label',t.menu); $('#formLang').value=k; $('#reelX').setAttribute('aria-label',t.close); $('.founder').alt=t.alt; mark();
+  try{localStorage.setItem('shatto-lang',k)}catch(e){}
+}
+let saved='de'; try{saved=localStorage.getItem('shatto-lang')||'de'}catch(e){}
+setLang(text[saved]?saved:'de');
+
+const toggle=o=>{$('#menu').classList.toggle('open',o);$('#nav').classList.toggle('over',o);$('#burger').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+$('#burger').onclick=()=>toggle(!$('#menu').classList.contains('open'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang);if(e.target.closest('.menu a'))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+matchMedia('(min-width:1280px)').addEventListener('change',()=>toggle(false));
+const reelBox=$('#reel'),film=$('#film');
+$('#play').onclick=()=>{reelBox.showModal();film.currentTime=0;film.play().catch(()=>{})};$('#reelX').onclick=()=>reelBox.close();reelBox.onclick=e=>{if(e.target===reelBox)reelBox.close()};reelBox.addEventListener('close',()=>film.pause());
+/* contact form: Netlify Forms takes the POST once the site is live there; the Claude preview cannot send, so it offers a ready e-mail instead */
+const form=$('.form'),state=$('.state');
+form.onsubmit=async e=>{e.preventDefault();const t=text[document.documentElement.lang],d=new FormData(form),btn=form.querySelector('.btn');
+  const body=`${t.f_name}: ${d.get('name')}\n${t.f_email}: ${d.get('email')}\n${t.f_company}: ${d.get('company')||'-'}\n${t.f_service}: ${d.getAll('leistung[]').join(', ')||'-'}\n\n${d.get('message')}`,mail='mailto:chiba.tati31@gmail.com?subject='+encodeURIComponent('SHATTO: '+d.get('name'))+'&body='+encodeURIComponent(body);
+  const fallback=m=>{state.innerHTML=`${m} <a href="${mail.replace(/"/g,'%22')}">${t.f_open}</a>`};
+  if(/claude|localhost|^$/.test(location.hostname))return fallback(t.f_prev);
+  btn.disabled=true;state.textContent='';
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});if(!r.ok)throw 0;form.classList.add('sent');form.querySelector('.thanks').focus()}catch(x){fallback(t.f_err)}
+  btn.disabled=false};
+/* service buttons preselect the matching topic */
+$$('.srv .open').forEach((a,i)=>a.addEventListener('click',()=>{form.querySelectorAll('.chips input')[i].checked=true}));
+/* legal pages live behind a hash, so they can be linked to directly */
+const legal=$$('.legal');let cameFrom=0;
+const route=()=>{const id=location.hash.slice(1),hit=legal.find(l=>l.id===id);legal.forEach(l=>l.classList.toggle('shown',l===hit));document.body.style.overflow=hit?'hidden':'';if(hit){hit.scrollTop=0;hit.querySelector('button').focus({preventScroll:true})}};
+addEventListener('hashchange',route);route();
+$$('a[href="#impressum"],a[href="#datenschutz"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cameFrom=scrollY;location.hash=a.hash}));
+const leave=()=>{const y=cameFrom;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='home'}legal.forEach(l=>l.classList.remove('shown'));document.body.style.overflow='';scrollTo({top:y,behavior:'instant'})};
+$$('[data-back]').forEach(b=>b.onclick=leave);addEventListener('keydown',e=>{if(e.key==='Escape'&&legal.some(l=>l.classList.contains('shown')))leave()});
+$('#year').textContent=new Date().getFullYear();
+const gal=$('#gallery'),sl=$('.slides'); let at=0; const go=n=>{at=Math.max(0,Math.min(sl.children.length-1,n));sl.children[at].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+$$('[data-gallery]').forEach(b=>b.onclick=()=>{gal.showModal();at=0;sl.scrollLeft=0});
+gal.onclick=e=>{const s=e.target.closest('[data-step]');if(s)go(at+ +s.dataset.step);if(e.target===gal||e.target.closest('[data-close]'))gal.close()};
+gal.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}};
+const objs=$$('.obj'),slots=$$('.slot'),cases=$$('.case');
+const out3=x=>1-(1-x)**3,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* depth: layers of a service object part slightly with the pointer and the scroll */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)$$('.srv').forEach(s=>{const o=s.querySelector('.obj');let tx=0,ty=0,cx=0,cy=0,on=0;
+  const step=()=>{cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;o.style.setProperty('--mx',cx.toFixed(3));o.style.setProperty('--my',cy.toFixed(3));Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(step):on=0};
+  const aim=(a,b)=>{tx=a;ty=b;if(!on){on=1;requestAnimationFrame(step)}};
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();aim((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});s.addEventListener('pointerleave',()=>aim(0,0))});
+const onScroll=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=lis[0].parentNode.getBoundingClientRect();fill.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.5-r.top)/(r.height-innerHeight*.3))).toFixed(3))}objs.forEach(o=>{const r=o.parentNode.getBoundingClientRect();if(r.bottom>-200&&r.top<innerHeight+200)o.style.setProperty('--sy',((r.top+r.height/2-innerHeight/2)*.05).toFixed(1))});
+  const en=slots.map(s=>still?1:Math.max(0,Math.min(1,1-s.getBoundingClientRect().top/innerHeight)));
+  cases.forEach((c,i)=>{c.style.setProperty('--t',(innerWidth>899?out3(en[i]):Math.min(1,out3(Math.min(1,en[i]*1.25)))).toFixed(4));c.style.setProperty('--o',innerWidth>899?(en[i+1]||0).toFixed(3):0)});$('#nav').classList.toggle('solid',scrollY>30);if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4){current='contact';mark()}}; addEventListener('scroll',onScroll,{passive:true}); onScroll();
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){current=e.target.id;mark()}}),{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(id=>spy.observe(document.getElementById(id)));
+
+/* Waves: two ribbons of fine lines; the dark body below each edge swallows the portrait */
+const cv=$('#waves'),g=cv.getContext('2d'); let W,H,dpr; const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr};
+const S=x=>x*x*(3-2*x), cl=x=>Math.max(0,Math.min(1,x));
+const left=(x,t)=>.06+.64*S(cl(x/.66))+.30*cl((x-.55)/.45)+.018*Math.sin(x*7+t);
+const right=(x,t)=>1.04-.53*S(cl((x-.5)/.4))+.06*S(cl((x-.88)/.12))+.02*Math.sin(x*6-t*.8);
+function ribbon(edge,low,n,t,grad){
+  const step=Math.max(6,W/150);
+  g.beginPath();g.moveTo(0,H+2);for(let x=0;x<=W+step;x+=step)g.lineTo(x,edge(x/W,t)*H);g.lineTo(W+step,H+2);g.closePath();
+  const b=g.createLinearGradient(0,0,0,H);b.addColorStop(0,'rgba(12,13,17,.97)');b.addColorStop(1,'#0a0b0e');g.fillStyle=b;g.fill();
+  g.strokeStyle=grad;
+  for(let i=0;i<n;i++){const k=i/n;g.globalAlpha=(1-k)**1.7*.62+.05;g.lineWidth=i?.8:1.3;g.beginPath();
+    for(let x=0;x<=W+step;x+=step){const u=x/W,y=(edge(u,t)+k*low(u,t+k*1.4))*H;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.globalAlpha=1;
+}
+function draw(ms){
+  const t=ms/2600;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const a=g.createLinearGradient(0,0,W,0);a.addColorStop(0,'#8f93a3');a.addColorStop(.3,'#c9ccda');a.addColorStop(.5,'#4a6fd8');a.addColorStop(.68,'rgba(60,80,150,0)');
+  ribbon(left,(u,s)=>.10+.5*(1-S(cl(u/.6)))*(.75+.25*Math.sin(u*5+s)),34,t,a);
+  const c=g.createLinearGradient(0,0,W,0);c.addColorStop(.5,'rgba(200,203,216,0)');c.addColorStop(.66,'#b9bccb');c.addColorStop(.8,'#fff');c.addColorStop(.92,'#d98a5c');c.addColorStop(1,'#8f93a3');
+  ribbon(right,(u,s)=>.08+.42*S(cl((u-.6)/.4))*(.8+.2*Math.sin(u*6-s)),38,t,c);
+}
+let seen=true; new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was)loop(performance.now())}).observe($('.hero'));
+/* Pointer depth: portrait, thumbnails and headline drift by different amounts */
+let mx=0,my=0,x=0,y=0,vx=0,vy=0,last=0; const fine=matchMedia('(hover:hover) and (min-width:900px)');
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const stage=$('#stage'),tiles=$('.stage .tiles'); let tick=0;
+function loop(ms){
+  if(calm.matches||!seen){draw(ms);return}
+  const dt=Math.min(.05,(ms-last)/1000||.016); last=ms; tick++;
+  if(tick%2||ms>5000)draw(ms); // lighter waves while the portrait is entering
+  if(fine.matches){ // two-stage smoothing: soft start and soft stop, same feel on 60 and 120 Hz
+    const k=1-Math.exp(-dt*3.2); vx+=(mx-vx)*k; vy+=(my-vy)*k; x+=(vx-x)*k; y+=(vy-y)*k;
+    stage.style.transform=`translate3d(${(-x*16).toFixed(2)}px,${(-y*8).toFixed(2)}px,0)`; tiles.style.transform=`translate3d(${(-x*26).toFixed(2)}px,${(-y*18).toFixed(2)}px,0)`}
+  else $('#stage').style.transform='';
+  requestAnimationFrame(loop);
+}
+new ResizeObserver(()=>{size();draw(performance.now())}).observe(cv); size(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

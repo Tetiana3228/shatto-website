@@ -1,0 +1,29 @@
+# Netlify reads this file on every deploy
+[build]
+  publish = "site"
+  # put the real site address into the social preview tags
+  command = "sed -i \"s#__SITE_URL__#$URL#g\" site/index.html"
+
+[[redirects]]
+  from = "/impressum"
+  to = "/#impressum"
+  status = 302
+
+[[redirects]]
+  from = "/datenschutz"
+  to = "/#datenschutz"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # TEMPORARY: keeps Google away until the Impressum is complete. Delete this line at launch.
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
