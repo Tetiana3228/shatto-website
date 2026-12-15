@@ -63,11 +63,12 @@ a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;backgrou
 .burger i{position:absolute;left:10px;right:10px;height:2.5px;background:#fff;top:19px;transition:transform .35s,top .35s} .burger i+i{top:28px}
 [aria-expanded=true].burger i{top:23px;transform:rotate(45deg)} [aria-expanded=true].burger i+i{transform:rotate(-45deg)}
 @media(max-width:1279px){.links,.nav .btn{display:none}.burger{display:block}}
-@media(max-width:899px){.nav{height:72px}.nav>.langs{display:none}.logo{font-size:25px}.logo span{font-size:10.5px}}
+@media(max-width:899px){.nav{height:72px}.nav{gap:8px}.nav>.langs{margin-left:auto;gap:0}.nav>.langs button{width:clamp(28px,9.4vw,42px);font-size:14px;font-weight:600}.nav.over .langs button{color:#fff}.logo{font-size:25px}.logo span{font-size:10.5px}}
+@media(max-width:350px){.logo{font-size:22px}.logo span{font-size:9.2px}}
 .menu{position:fixed;inset:0;z-index:19;background:var(--blue);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:108px var(--gutter) 32px;overflow:auto;clip-path:polygon(0 0,100% 0,100% 0,0 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
-.menu.open{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.menu.shown{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
 .menu nav a{display:block;font:800 clamp(34px,10.5vw,64px)/1.22 var(--font-display);letter-spacing:-.02em}
-.menu .langs{margin:0 0 20px -8px}.menu .langs button{width:56px;color:#fff;font-size:17px}.menu .btn{background:var(--ground);width:100%}
+.menu .btn{background:var(--ground);width:100%}
 </style>
 <header class="nav" id="nav">
   <a class="logo" href="#home" aria-label="SHATTO Creative Studio">SHATTO<span>Creative Studio</span></a>
@@ -78,7 +79,7 @@ a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;backgrou
 </header>
 <div class="menu" id="menu">
   <nav aria-label="Navigation mobil"></nav>
-  <div><div class="langs" role="group" aria-label="Sprache / Language"></div><a class="btn" href="#contact" data-t="ask">Projekt anfragen</a></div>
+  <div><a class="btn" href="#contact" data-t="ask">Projekt anfragen</a></div>
 </div>
 
 <main>
@@ -554,8 +555,8 @@ function setLang(k){
 let saved='de'; try{saved=localStorage.getItem('shatto-lang')||'de'}catch(e){}
 setLang(text[saved]?saved:'de');
 
-const toggle=o=>{$('#menu').classList.toggle('open',o);$('#nav').classList.toggle('over',o);$('#burger').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
-$('#burger').onclick=()=>toggle(!$('#menu').classList.contains('open'));
+const toggle=o=>{$('#menu').classList.toggle('shown',o);$('#nav').classList.toggle('over',o);$('#burger').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+$('#burger').onclick=()=>toggle(!$('#menu').classList.contains('shown'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang);if(e.target.closest('.menu a'))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 matchMedia('(min-width:1280px)').addEventListener('change',()=>toggle(false));
